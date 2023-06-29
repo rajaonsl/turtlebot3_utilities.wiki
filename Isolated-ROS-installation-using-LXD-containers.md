@@ -6,7 +6,7 @@ Installing ROS is a notoriously unpredictable process. While it *may* usually wo
 
 LXD circumvents all these problems by providing system containers. System containers allows you to emulate a full system with an arbitrary linux distribution, in the same way that a virtual machine would. However, the performance is much better than a virtual machine, as a system container does not emulate hardware. They are an alternative from application containers like Docker, which run a single process per container. (see also: https://ubuntu.com/blog/lxd-vs-docker).
 
-# Versions
+# ROS Versions
 
 Before anything, the user should determine what version (or 'Distribution') of ROS they want. There are no guarantees of interoperability between ROS nodes from different distributions, so this choice should be made in accordance with the other ROS devices in use for the project. (official documentation: https://docs.ros.org/en/rolling/Releases.html)
 
@@ -16,7 +16,7 @@ In this guide, we will assume the user runs any linux machine supporting lxd. Th
 
 
 
-### Gather data
+#### Gather data
 Before anything else, determine the name of your computer's network interfaces:
 
     $ ip a
@@ -125,12 +125,12 @@ The `lxc launch` command will create and run a container. Make sure to choose th
 
 *Now, -technically-, you can already open a terminal in your container and start using it. However, there are still a few things you should do that will help you drastically. Don't skip them, you WILL save time in the long run!!! (https://xkcd.com/1205)*
 
-# Option B: Use an existing container
+# Option B: Use an existing container (Recommended)
 Instead of creating a new container, you can use an existing image. If you have an image with everything you need already per-installed, this is definitely what you want to do.
 
 ## TODO
 
-# Sharing files between your container and host
+# 3 - Sharing files between your container and host
 First, **navigate to the place where you want to create a shared folder**. Then, create the shared folder (here, I'll call it 'ros-container-shared'):
 
     mkdir ros-container-shared
@@ -143,7 +143,7 @@ Then, share it to your container. This will create a shared folder at `/home/ubu
 
     $ lxc config set ros-humble-example raw.idmap "both 1000 1000"
 
-# Launching the container
+# 4 - Launching the container
 
 At this point, the container should already be running. However, if this is not the case, you can start it:
 
@@ -159,10 +159,10 @@ You will use this command a lot, so **it is worth automating it** (for example, 
 
 You can use `ls` to check that the shared folder has been created in the container. You can also use `ip a` and `ping` from the container to verify that the network inteface works properly. 
 
-# Installing ROS
+# Installing ROS itself
 
 Now that you have a working container, you can install ROS on it. As this is a completely fresh installation, you can simply follow the [official documentation](http://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html).
 
-# Installing VSCode
+# Installing VSCode (Recommended)
 
 Since all ROS libraries are installed in the container, your IDE will only provide support for them if it runs from the container. Fortunately, you can [install and use VSCode](https://code.visualstudio.com/docs/setup/linux) (or your prefered IDE) directly from the container, since it supports GUI applications. There is also an [official VSCode extension for ROS](https://marketplace.visualstudio.com/items?itemName=ms-iot.vscode-ros).
