@@ -13,10 +13,9 @@ Before anything, the user should determine what version (or 'Distribution') of R
 ROS is mainly developped for Ubuntu, although newer versions also support Windows 10. Clicking on the desired ROS distribution in the previous list will reveal the supported platforms, with specific versions.
 
 In this guide, we will assume the user runs any linux machine supporting lxd. The exact distribution and version are not important, as lxd will allow to create a container for the correct linux distribution.
-
-
-
-#### Gather data
+<br />
+<br />
+** Gather data **
 Before anything else, determine the name of your computer's network interfaces:
 
     $ ip a
@@ -101,13 +100,13 @@ The first option will open up the profile configuration in your CLI text editor 
 <br />
 <br />
 <br />
-### Extensive explanations and tutorials can be found online, however here is the most important parts:
-#### Network:
+** Extensive explanations and tutorials can be found online, however here is the most important parts: **
+**Network:**
 `eth0` defines a network interface for the container. Here, we use a network driver called macvlan to connect the container's `eth0` interface to our host computer's wireless interface (`wlxa8637d2dae40`). **You HAVE TO replace 'wlxa8637d2dae40' with the name of the network inteface you want to use.**
 
 Your container will receive its own IP address directly on the host network, meaning that it can communicate directly with other devices on the same local network. In my case, this means the container can communicate using ROS with any ROS node running on the same (wireless) network as my main computer.
 
-#### GUI:
+**GUI:**
 the elements in `user.user-data` and `X0` are recommended to run GUI applications from the container. Defining `mygpu` makes the dedicated GPU available to the container. For more details about configuring LXD for GUI applications, see [this blogpost](https://blog.simos.info/running-x11-software-in-lxd-containers/).
 
 #### Further reading:
