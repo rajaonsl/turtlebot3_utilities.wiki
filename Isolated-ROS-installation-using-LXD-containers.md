@@ -15,7 +15,7 @@ ROS is mainly made for Ubuntu, although newer versions also support Windows 10. 
 In this guide, we will assume the user runs any Linux machine supporting LXD. The exact distribution and version are not important, as LXD will allow to create a container for the correct Linux distribution.
 <br />
 <br />
-** Gather data **
+**Gather data:**  
 Before anything else, determine the name of your computer's network interfaces:
 
     $ ip a
